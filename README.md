@@ -155,21 +155,29 @@ home.packages = [
 programs.zsh.shellAliases.cp = "gumcp";
 ```
 
-If you prefer a `flake = false` source input (useful when other custom packages
-are wired through `callPackage`), add the input and use the package expression
-provided in the NixOS configuration at `pkgs/terminals/gumcp.nix`:
+The Nix package version is read from the `VERSION` file in this repository, and
+Go dependencies are vendored in `vendor/` so no `vendorHash` has to be updated
+by hand.
+
+If you manage packages with [`niv`](https://github.com/nmattia/niv), you can
+track the source tarball in `nix/sources.json` instead of a flake input:
+
+```bash
+niv add Marin-Kitagawa/gumcp --name gumcp
+niv update gumcp   # update to the latest commit later
+```
+
+The NixOS configuration in `~/github/nixos-config` uses this niv-managed flow
+through its `pkgs/terminals/gumcp.nix` expression:
 
 ```nix
-# flake.nix inputs
-gumcp = {
-  url = "github:Marin-Kitagawa/gumcp";
-  flake = false;
-};
-
+let
+  sources = import ../nix/sources.nix;
+  src = sources.gumcp.outPath;
+  version = lib.strings.trim (builtins.readFile (src + "/VERSION"));
+in
 # configuration.nix overlay
-gumcp = super.callPackage ./pkgs/terminals/gumcp.nix {
-  src = inputs.gumcp.outPath;
-};
+gumcp = super.callPackage ./pkgs/terminals/gumcp.nix {};
 ```
 
 ## CI / Releases
