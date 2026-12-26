@@ -182,7 +182,14 @@ Three GitHub Actions workflows build native artifacts per operating system:
 
 Each workflow runs the test suite, cross-compiles with `CGO_ENABLED=0`, injects
 the git tag/ref as `main.version`, and uploads the packaged binary as a
-workflow artifact.
+workflow artifact. On version tags such as `v0.1.0`, all three workflows also
+publish their archives to the GitHub Release for that tag, so the binaries
+appear under the repository's Releases section.
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
 
 ## License
 
