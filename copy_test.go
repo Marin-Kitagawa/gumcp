@@ -497,6 +497,17 @@ func TestFormatters(t *testing.T) {
 	}
 }
 
+func TestDoneViewReservesTrailingLine(t *testing.T) {
+	m := newUIModel(nil, nil)
+	m.width = 80
+	m.phase = phaseDone
+	m.result = doneEvent{Elapsed: 2 * time.Second, FilesCopied: 1, BytesCopied: 6}
+	view := m.View()
+	if !strings.HasSuffix(view.Content, "\n") {
+		t.Fatal("finished view should end with a newline so Bubble Tea does not erase the bottom border")
+	}
+}
+
 func TestUIViewFitsTerminal(t *testing.T) {
 	for _, width := range []int{50, 80, 120} {
 		m := newUIModel(nil, nil)

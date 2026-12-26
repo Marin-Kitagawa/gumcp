@@ -251,7 +251,15 @@ func (m uiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 func (m uiModel) View() tea.View {
-	return tea.NewView(m.render())
+	content := m.render()
+	if m.phase == phaseDone {
+		// Bubble Tea v2's inline renderer erases the final line of the view
+		// when the program closes, which would cut off the box's bottom
+		// border. Ending the finished view with a newline puts an empty line
+		// at the bottom for Bubble Tea to erase instead.
+		content += "\n"
+	}
+	return tea.NewView(content)
 }
 
 func (m uiModel) layout() (boxWidth, contentWidth int, bordered bool) {

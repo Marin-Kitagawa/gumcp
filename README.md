@@ -177,7 +177,7 @@ gumcp = super.callPackage ./pkgs/terminals/gumcp.nix {
 Three GitHub Actions workflows build native artifacts per operating system:
 
 - `.github/workflows/build-linux.yml` — Linux `amd64` and `arm64` tarballs
-- `.github/workflows/build-macos.yml` — macOS `amd64` and `arm64` tarballs
+- `.github/workflows/build-macos.yml` — macOS `amd64` and `arm64` tarballs (cross-compiled with `CGO_ENABLED=0`)
 - `.github/workflows/build-windows.yml` — Windows `amd64` and `arm64` zip archives
 
 Each workflow runs the test suite, cross-compiles with `CGO_ENABLED=0`, injects
