@@ -1,0 +1,11 @@
+# Build output
+/gumcp
+/gumcp.exe
+/dist/
+*.test
+*.out
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
